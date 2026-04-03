@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Study Assistant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<style>
+body{
+  margin:0;
+  font-family:sans-serif;
+  background: linear-gradient(-45deg,#0F172A,#020617,#4F46E5,#22C55E);
+  background-size:400% 400%;
+  animation:bg 10s ease infinite;
+  color:white;
+  text-align:center;
+  padding-top:80px;
+}
+
+@keyframes bg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+input{
+  padding:12px;
+  width:260px;
+  border-radius:10px;
+  border:none;
+  margin-top:20px;
+}
+
+button{
+  padding:12px 20px;
+  border:none;
+  border-radius:20px;
+  margin-top:15px;
+  background:#22C55E;
+  cursor:pointer;
+}
+
+button:hover{
+  box-shadow:0 0 20px #22C55E;
+}
+
+#answer{
+  margin-top:20px;
+  background:rgba(255,255,255,0.1);
+  padding:20px;
+  border-radius:10px;
+  width:280px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+#history{
+  margin-top:30px;
+  list-style:none;
+  padding:0;
+}
+
+li{
+  margin:5px;
+  font-size:0.9rem;
+  color:#cbd5f5;
+}
+</style>
+
+<h1>AI Study Assistant 🤖</h1>
+
+<input id="question" placeholder="Ask your question...">
+<br>
+
+<button onclick="getAnswer()">Get Answer</button>
+<br>
+
+<button onclick="clearHistory()">Clear History</button>
+
+<p id="answer"></p>
+
+<h3>History</h3>
+<ul id="history"></ul>
+
+<script>
+
+function getAnswer(){
+
+  let q = document.getElementById("question").value.toLowerCase();
+
+  document.getElementById("answer").innerHTML = "Thinking... 🤖";
+
+  setTimeout(()=>{
+
+    let ans = "🤖 I don't know this yet. Try another question!";
+
+    if(q.includes("force")){
+      ans = "Force = mass × acceleration (F = ma)";
+    }
+    else if(q.includes("mole")){
+      ans = "1 mole = 6.022 × 10^23 particles";
+    }
+    else if(q.includes("velocity")){
+      ans = "Velocity = distance / time";
+    }
+    else if(q.includes("torque")){
+      ans = "Torque = Force × Distance from pivot (τ = r × F)";
+    }
+    else if(q.includes("work")){
+      ans = "Work = Force × Distance";
+    }
+    else if(q.includes("energy")){
+      ans = "Energy is the ability to do work";
+    }
+    else if(q.includes("acceleration")){
+      ans = "Acceleration = change in velocity / time";
+    }
+    else if(q.includes("current")){
+      ans = "Current = charge / time (I = Q/t)";
+    }
+
+    document.getElementById("answer").innerHTML = ans;
+
+    saveHistory(q);
+
+  },1000);
+}
+
+function saveHistory(q){
+  let history = JSON.parse(localStorage.getItem("history")) || [];
+  history.push(q);
+  localStorage.setItem("history", JSON.stringify(history));
+  displayHistory();
+}
+
+function displayHistory(){
+  let history = JSON.parse(localStorage.getItem("history")) || [];
+  let list = document.getElementById("history");
+  list.innerHTML = "";
+
+  history.forEach(q=>{
+    let li = document.createElement("li");
+    li.innerText = q;
+    list.appendChild(li);
+  });
+}
+
+function clearHistory(){
+  localStorage.removeItem("history");
+  displayHistory();
+}
+
+displayHistory();
+
+</script>
+
+</body>
+</html>
